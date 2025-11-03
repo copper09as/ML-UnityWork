@@ -1,0 +1,39 @@
+{
+    "CharacterABehavior": {
+        "checkpoints": [
+            {
+                "steps": 499968,
+                "file_path": "results\\MoveTrain8\\CharacterABehavior\\CharacterABehavior-499968.onnx",
+                "reward": 3141.0246028900146,
+                "creation_time": 1762063548.4002457,
+                "auxillary_file_paths": [
+                    "results\\MoveTrain8\\CharacterABehavior\\CharacterABehavior-499968.pt"
+                ]
+            },
+            {
+                "steps": 649300,
+                "file_path": "results\\MoveTrain8\\CharacterABehavior\\CharacterABehavior-649300.onnx",
+                "reward": 2477.35404586792,
+                "creation_time": 1762065194.5159955,
+                "auxillary_file_paths": [
+                    "results\\MoveTrain8\\CharacterABehavior\\CharacterABehavior-649300.pt"
+                ]
+            }
+        ],
+        "elo": 1201.497121770629,
+        "final_checkpoint": {
+            "steps": 649300,
+            "file_path": "results\\MoveTrain8\\CharacterABehavior.onnx",
+            "reward": 2477.35404586792,
+            "creation_time": 1762065194.5159955,
+            "auxillary_file_paths": [
+                "results\\MoveTrain8\\CharacterABehavior\\CharacterABehavior-649300.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "1.12.1+cpu"
+    }
+}

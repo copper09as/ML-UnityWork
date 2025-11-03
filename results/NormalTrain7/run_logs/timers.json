@@ -1,0 +1,42 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1762070688",
+        "python_version": "3.10.1 (tags/v3.10.1:2cd268a, Dec  6 2021, 19:10:37) [MSC v.1929 64 bit (AMD64)]",
+        "command_line_arguments": "C:\\Users\\49469\\AppData\\Local\\Programs\\Python\\Python310\\Scripts\\mlagents-learn config.yaml --run-id=NormalTrain7",
+        "mlagents_version": "1.1.0",
+        "mlagents_envs_version": "1.1.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "1.12.1+cpu",
+        "numpy_version": "1.23.5",
+        "end_time_seconds": "1762070691"
+    },
+    "total": 3.0939399000017147,
+    "count": 1,
+    "self": 0.09072170000217739,
+    "children": {
+        "run_training.setup": {
+            "total": 0.09552530000109982,
+            "count": 1,
+            "self": 0.09552530000109982
+        },
+        "TrainerController.start_learning": {
+            "total": 2.9076928999984375,
+            "count": 1,
+            "self": 0.00015699999858043157,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 2.907494699999006,
+                    "count": 1,
+                    "self": 2.907494699999006
+                },
+                "TrainerController._save_models": {
+                    "total": 4.1200000850949436e-05,
+                    "count": 1,
+                    "self": 4.1200000850949436e-05
+                }
+            }
+        }
+    }
+}

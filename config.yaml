@@ -3,20 +3,18 @@ behaviors:
     trainer_type: ppo
     hyperparameters:
       batch_size: 256
-      buffer_size: 4.96
+      buffer_size: 4096
       learning_rate: 1.5e-4
-      beta: 1.5e-3
-      epsilon: 0.2
+      learning_rate_schedule: linear
+      beta: 0.001
+      epsilon: 0.15
       lambd: 0.95
       num_epoch: 4
 
     network_settings:
-      normalize: True
+      normalize: true
       hidden_units: 256
       num_layers: 2
-      memory:
-        sequence_length: 32
-        memory_size: 256
 
     reward_signals:
       extrinsic:
@@ -24,12 +22,14 @@ behaviors:
         strength: 1.0
 
     self_play:
-      save_steps: 10000
-      play_against_latest_ratio: 0.5
-      swap_steps: 6000
+      save_steps: 30000
+      swap_steps: 30000
+      play_against_latest_ratio: 0.8
+      play_against_current_self_ratio: 0.3
+      window: 10
+      initial_elo: 1200
       team_change: 1000000
 
-
-    max_steps: 100000000 
-    time_horizon: 64
+    max_steps: 4000000
+    time_horizon: 128
     summary_freq: 1000

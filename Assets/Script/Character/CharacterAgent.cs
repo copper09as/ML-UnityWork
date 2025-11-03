@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Sensors;
@@ -8,6 +9,12 @@ using UnityEngine.UI;
 
 public class CharacteAgent : Agent
 {
+    [SerializeField] private float switchCheckWindow = 0.5f; // 检测0.5秒内
+    [SerializeField] private int maxSwitchesInWindow = 3;    // 0.5秒内允许最多3次切换
+    [SerializeField] private float inputFreezeDuration = 0.3f; // 触发后冻结0.3秒输入
+
+    private Queue<float> switchTimestamps = new Queue<float>();
+    private float inputFreezeTimer = 0f;
     public Transform arenaCenter; // 场地中心位置
 
     private CharacterStateMachine stateMachine;
@@ -36,7 +43,7 @@ public class CharacteAgent : Agent
 
     [Header("角色属性")]
     public float jumpHeight = 5f;
-    private int _mp;
+    [SerializeField]private int _mp;
     public int mp
     {
         get { return _mp; }
@@ -150,8 +157,39 @@ public class CharacteAgent : Agent
 
     public override void OnActionReceived(ActionBuffers actionBuffers)
     {
-        stateMachine.Input.moveDir = actionBuffers.DiscreteActions[0] - 1;
-        if(transform.position.x<deadLeft.position.x || transform.position.x>deadRight.position.x || transform.position.y<deadDown.position.y)
+        int desiredMoveDir = actionBuffers.DiscreteActions[0] - 1;
+
+        // 如果被冻结则忽略移动输入
+        if (inputFreezeTimer > 0f)
+        {
+            inputFreezeTimer -= Time.deltaTime;
+        }
+        else
+        {
+            // 检测方向变化
+            if (desiredMoveDir != lastMoveDir && desiredMoveDir != 0 && lastMoveDir != 0)
+            {
+                float now = Time.time;
+                switchTimestamps.Enqueue(now);
+
+                // 移除超过检测窗口的旧记录
+                while (switchTimestamps.Count > 0 && now - switchTimestamps.Peek() > switchCheckWindow)
+                    switchTimestamps.Dequeue();
+
+                // 如果在窗口期内切换次数太多，则冻结输入
+                if (switchTimestamps.Count > maxSwitchesInWindow)
+                {
+                    inputFreezeTimer = inputFreezeDuration;
+                    switchTimestamps.Clear(); // 清空记录
+                }
+            }
+
+            // 只有没被冻结时才更新方向
+            stateMachine.Input.moveDir = desiredMoveDir;
+        }
+
+        lastMoveDir = desiredMoveDir;
+        if (transform.position.x<deadLeft.position.x || transform.position.x>deadRight.position.x || transform.position.y<deadDown.position.y)
         {
 
             transform.position = new Vector2(UnityEngine.Random.Range(leftPosition.position.x, rightPosition.position.x), initTransform.position.y);
@@ -236,6 +274,7 @@ public class CharacteAgent : Agent
             AddReward(notFacingAward);
 
         lastMoveDir = stateMachine.Input.moveDir;
+        AddReward(-0.04f);
     }
 
     public override void WriteDiscreteActionMask(IDiscreteActionMask actionMask)
@@ -339,9 +378,12 @@ public class CharacteAgent : Agent
     public void BeAttacked(int damage)
     {
         if (isInvincible) return; // 无敌时不处理
-
+        if (mp < maxMp)
+        {
+            mp++;
+        }
         hp -= damage;
-        AddReward(damage * beAttackAward);
+        AddReward(beAttackAward);
         hpText.text = hp.ToString();
 
 
@@ -369,6 +411,7 @@ public class CharacteAgent : Agent
         if (hitCount >= hitsToDown)
         {
             hitCount = 0;
+            AddReward(fallAward);
             var downState = new CharacterDown();
             downState.InjectStateMachine(stateMachine, this);
             stateMachine.Enter(downState); // 切换到倒地状态

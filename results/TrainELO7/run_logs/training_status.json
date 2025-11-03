@@ -1,0 +1,66 @@
+{
+    "CharacterABehavior": {
+        "elo": 1184.648727871374,
+        "checkpoints": [
+            {
+                "steps": 999979,
+                "file_path": "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-999979.onnx",
+                "reward": 131.04136157035828,
+                "creation_time": 1762102552.331735,
+                "auxillary_file_paths": [
+                    "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-999979.pt"
+                ]
+            },
+            {
+                "steps": 1499961,
+                "file_path": "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-1499961.onnx",
+                "reward": 479.85113376379013,
+                "creation_time": 1762110258.9266574,
+                "auxillary_file_paths": [
+                    "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-1499961.pt"
+                ]
+            },
+            {
+                "steps": 1999968,
+                "file_path": "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-1999968.onnx",
+                "reward": null,
+                "creation_time": 1762117982.9481514,
+                "auxillary_file_paths": [
+                    "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-1999968.pt"
+                ]
+            },
+            {
+                "steps": 2000096,
+                "file_path": "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-2000096.onnx",
+                "reward": null,
+                "creation_time": 1762117983.3941855,
+                "auxillary_file_paths": [
+                    "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-2000096.pt"
+                ]
+            },
+            {
+                "steps": 2012617,
+                "file_path": "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-2012617.onnx",
+                "reward": 388.29042983055115,
+                "creation_time": 1762122507.0044937,
+                "auxillary_file_paths": [
+                    "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-2012617.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 2012617,
+            "file_path": "results\\TrainELO7\\CharacterABehavior.onnx",
+            "reward": 388.29042983055115,
+            "creation_time": 1762122507.0044937,
+            "auxillary_file_paths": [
+                "results\\TrainELO7\\CharacterABehavior\\CharacterABehavior-2012617.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "1.12.1+cpu"
+    }
+}

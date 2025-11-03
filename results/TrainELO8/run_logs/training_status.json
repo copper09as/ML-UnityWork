@@ -1,0 +1,30 @@
+{
+    "CharacterABehavior": {
+        "elo": 1200.0014391117093,
+        "checkpoints": [
+            {
+                "steps": 84770,
+                "file_path": "results\\TrainELO8\\CharacterABehavior\\CharacterABehavior-84770.onnx",
+                "reward": 715.2766060829163,
+                "creation_time": 1762124567.614551,
+                "auxillary_file_paths": [
+                    "results\\TrainELO8\\CharacterABehavior\\CharacterABehavior-84770.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 84770,
+            "file_path": "results\\TrainELO8\\CharacterABehavior.onnx",
+            "reward": 715.2766060829163,
+            "creation_time": 1762124567.614551,
+            "auxillary_file_paths": [
+                "results\\TrainELO8\\CharacterABehavior\\CharacterABehavior-84770.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.1.0",
+        "torch_version": "1.12.1+cpu"
+    }
+}

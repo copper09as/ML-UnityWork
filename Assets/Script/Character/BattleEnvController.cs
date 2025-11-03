@@ -32,11 +32,10 @@ public class BattleEnvController : MonoBehaviour
         // 当前回合奖励
         winner.AddReward(winAward);
         loser.AddReward(lostAward);
-
-        // 检查是否到了10局
-        if (scoreA + scoreB >= 3)
+        // 检查是否有人赢到 2 局
+        if (scoreA >= 2 || scoreB >= 2)
         {
-            // 判断总胜利者
+            // 判断总胜者
             if (scoreA > scoreB)
             {
                 agentA.AddReward(finalWinnerBonus);
@@ -51,22 +50,27 @@ public class BattleEnvController : MonoBehaviour
             }
             else
             {
+                // 理论上不会平局，但防止异常
                 agentA.AddReward(finalWinnerBonus / 2);
                 agentB.AddReward(finalWinnerBonus / 2);
                 Debug.Log("比赛平局");
             }
 
+            // 结束当前系列赛
             agentA.EndEpisode();
             agentB.EndEpisode();
 
+            // 重置分数
             scoreA = 0;
             scoreB = 0;
         }
         else
         {
+            // 继续下一局
             agentA.OnEpisodeBegin();
             agentB.OnEpisodeBegin();
         }
+
         agentATxt.text = $"A: {scoreA}";
         agentBTxt.text = $"B: {scoreB}";
     }
